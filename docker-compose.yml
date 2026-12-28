@@ -1,0 +1,18 @@
+services:
+  guard:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATABASE_PATH: /app/data/guard.db
+    ports:
+      - "3000:3000"
+    volumes:
+      - guard-data:/app/data
+
+volumes:
+  guard-data:
